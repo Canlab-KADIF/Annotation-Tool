@@ -74,7 +74,7 @@ services:
       - 8193:9000
       - 8194:9001
     volumes:
-      - /media/keti-hw/T9/gkes_merge/annotation_tool/xtreme1:/data
+      - ${MOUNTED_DATA_PATH}/xtreme1:/data
       - /etc/localtime:/etc/localtime:ro
     command: server /data --console-address ":9001"
     healthcheck:
