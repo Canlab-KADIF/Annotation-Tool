@@ -38,3 +38,23 @@ frontend/**/vite.config.local.*
 
 ### MacOS ###
 .DS_Store
+
+### Local environment / machine-specific config ###
+.env
+
+### Python ###
+__pycache__/
+*.pyc
+
+### Local data & scratch outputs ###
+docker-data/
+temp_exports/
+data_audit_result_*.csv
+
+### Local-only helper scripts ###
+bulk_export_gui.py
+archive_to_tar.py
+batch_upload.py
+data_copy.py
+datainfo.py
+remove_trafficlights.py
