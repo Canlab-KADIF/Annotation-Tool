@@ -116,38 +116,26 @@ public class ModelResultConverter {
             return null;
         }
 
-        // GT_ 접두사 제거
+        // Use raw class as default
         String rawModelClass = extendedObject.getModelClass();
-        String modelClassKey = rawModelClass;
+        String modelClassName = rawModelClass;
 
-        // if (rawModelClass != null) {
-        //     switch (rawModelClass) {
-        //         case "GT_CAR":
-        //             modelClassKey = "Car";
-        //             break;
-        //         case "GT_PED":
-        //             modelClassKey = "Pedestrian";
-        //             break;
-        //         default:
-        //             modelClassKey = rawModelClass.replaceFirst("^GT_", "");
-        //             break;
-        //     }
-        // }
-
-        String modelClassName = null;
-        if (StrUtil.isNotEmpty(modelClassKey)) {
-            // ModelClass mc = modelClassMap.get(modelClassKey.trim());
-            ModelClass mc = modelClassMap.get(modelClassKey.trim().toUpperCase());
+        if (StrUtil.isNotEmpty(rawModelClass)) {
+            // First try matching with raw name (including GT_ if present)
+            ModelClass mc = modelClassMap.get(rawModelClass.trim().toUpperCase());
+            if (mc == null) {
+                // If it starts with GT_, also try matching with stripped name for standard mapping
+                if (rawModelClass.toUpperCase().startsWith("GT_")) {
+                    String strippedKey = rawModelClass.toUpperCase().substring(3);
+                    mc = modelClassMap.get(strippedKey.trim().toUpperCase());
+                }
+            }
+            
             if (mc != null) {
                 modelClassName = mc.getName();
-                // log.info("raw model class: {}, Mapping model class key: {}, found ModelClass: {}", rawModelClass, modelClassKey, modelClassName);
-            } else {
-                modelClassName = modelClassKey;
             }
         }
 
-        // log.info("extendedObject.getModelConfidence(): {}", extendedObject.getModelConfidence());
-        // log.info("modelClassKey: {}, modelClassName: {}", modelClassKey, modelClassName);
         ObjectBO objectBO = ObjectBO.builder()
                 .confidence(extendedObject.getModelConfidence())
                 .type("3D_BOX")
@@ -171,12 +159,17 @@ public class ModelResultConverter {
     }
 
     private static boolean matchExtendedResult(PointCloudDetectionExtendedObject extendedObject, PointCloudDetectionParamBO preModelParamBO) {
-        var selectedClasses = new HashSet<>(preModelParamBO.getClasses());
-        var selectedUpperClasses = selectedClasses.stream().map(String::toUpperCase).collect(Collectors.toList());
-
-        // boolean matchClassResult = ((CollUtil.isNotEmpty(selectedUpperClasses)
-        //         && selectedUpperClasses.contains(extendedObject.getModelClass().toUpperCase()))
-        //         || CollUtil.isEmpty(selectedUpperClasses));
+        boolean matchClassResult = true;
+        if (CollUtil.isNotEmpty(preModelParamBO.getClasses())) {
+            var selectedUpperClasses = preModelParamBO.getClasses().stream()
+                    .map(String::toUpperCase).collect(Collectors.toSet());
+            
+            String modelClassUpper = extendedObject.getModelClass() != null ? extendedObject.getModelClass().toUpperCase() : "";
+            
+            matchClassResult = StrUtil.isNotEmpty(modelClassUpper) && 
+                    (selectedUpperClasses.contains(modelClassUpper) 
+                     || (modelClassUpper.startsWith("GT_") && selectedUpperClasses.contains(modelClassUpper.substring(3))));
+        }
 
         boolean matchMinConfidence = ((ObjectUtil.isNotNull(preModelParamBO.getMinConfidence())
                 && preModelParamBO.getMinConfidence().compareTo(extendedObject.getModelConfidence()) <= 0)
@@ -186,8 +179,13 @@ public class ModelResultConverter {
                 && preModelParamBO.getMaxConfidence().compareTo(extendedObject.getModelConfidence()) >= 0)
                 || ObjectUtil.isNull(preModelParamBO.getMaxConfidence()));
 
-        // return matchClassResult && matchMinConfidence && matchMaxConfidence;
-        return matchMinConfidence && matchMaxConfidence;
+        boolean finalMatch = matchClassResult && matchMinConfidence && matchMaxConfidence;
+        log.info("matchExtendedResult: id={}, class={}, confidence={}, filterClasses={}, minConf={}, maxConf={}, matchClass={}, matchMin={}, matchMax={}, finalMatch={}",
+                extendedObject.getId(), extendedObject.getModelClass(), extendedObject.getModelConfidence(),
+                preModelParamBO.getClasses(), preModelParamBO.getMinConfidence(), preModelParamBO.getMaxConfidence(),
+                matchClassResult, matchMinConfidence, matchMaxConfidence, finalMatch);
+
+        return finalMatch;
     }
 
     private static PointBO buildCenter3D(PointCloudDetectionExtendedObject extendedObject) {
@@ -228,10 +226,22 @@ public class ModelResultConverter {
     }
 
     private static ObjectBO buildObjectBO(PointCloudDetectionObject labelInfo, PointCloudDetectionParamBO preModelParamBO, Map<String, ModelClass> modelClassMap) {
+        String label = labelInfo.getLabel();
+        String modelClassName = label;
+        
+        if (StrUtil.isNotEmpty(label)) {
+            ModelClass mc = modelClassMap.get(label.toUpperCase());
+            if (mc == null && label.toUpperCase().startsWith("GT_")) {
+                mc = modelClassMap.get(label.toUpperCase().substring(3));
+            }
+            if (mc != null) {
+                modelClassName = mc.getName();
+            }
+        }
+
         ObjectBO objectBO = ObjectBO.builder().confidence(labelInfo.getConfidence())
                 .type("3D_BOX")
-                .modelClass(StrUtil.isNotEmpty(labelInfo.getLabel()) ?
-                        ObjectUtil.isNotNull(modelClassMap.get(labelInfo.getLabel())) ? modelClassMap.get(labelInfo.getLabel()).getName() : null : null)
+                .modelClass(modelClassName)
                 .center3D(buildCenter3D(labelInfo))
                 .rotation3D(buildRotation3D(labelInfo))
                 .size3D(buildSize3D(labelInfo)).build();
@@ -244,12 +254,17 @@ public class ModelResultConverter {
     }
 
     private static boolean matchResult(PointCloudDetectionObject labelInfo, PointCloudDetectionParamBO preModelParamBO) {
-        var selectedClasses = new HashSet<>(preModelParamBO.getClasses());
-        var selectedUpperClasses = selectedClasses.stream().map(c -> c.toUpperCase()).collect(Collectors.toList());
-
-        boolean matchClassResult = ((CollUtil.isNotEmpty(selectedUpperClasses)
-                && selectedUpperClasses.contains(labelInfo.getLabel().toUpperCase()))
-                || CollUtil.isEmpty(selectedUpperClasses));
+        boolean matchClassResult = true;
+        if (CollUtil.isNotEmpty(preModelParamBO.getClasses())) {
+            var selectedUpperClasses = preModelParamBO.getClasses().stream()
+                    .map(String::toUpperCase).collect(Collectors.toSet());
+            
+            String labelUpper = labelInfo.getLabel() != null ? labelInfo.getLabel().toUpperCase() : "";
+            
+            matchClassResult = StrUtil.isNotEmpty(labelUpper) && 
+                    (selectedUpperClasses.contains(labelUpper) 
+                     || (labelUpper.startsWith("GT_") && selectedUpperClasses.contains(labelUpper.substring(3))));
+        }
 
         boolean matchMinConfidence = ((ObjectUtil.isNotNull(preModelParamBO.getMinConfidence())
                 && preModelParamBO.getMinConfidence().compareTo(labelInfo.getConfidence()) <= 0)

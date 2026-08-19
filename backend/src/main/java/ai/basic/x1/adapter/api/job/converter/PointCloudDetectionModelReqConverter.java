@@ -10,6 +10,7 @@ import ai.basic.x1.util.DefaultConverter;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
+import lombok.extern.slf4j.Slf4j;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import java.util.List;
 
 import static ai.basic.x1.util.Constants.*;
 
+@Slf4j
 public class PointCloudDetectionModelReqConverter {
 
     private static final BigDecimal DEFAULT_CONFIDENCE = BigDecimal.valueOf(0);
@@ -69,10 +71,11 @@ public class PointCloudDetectionModelReqConverter {
 
             // sensor metat for annotation
             if (prePath.startsWith(META_DATA)) {
-                // log.info("META_DATA data gen!");
-                // log.info("getFileBO(fileNodeBO.getFile()): {}", getFileBO(fileNodeBO.getFile()));
-                // log.info("getFileBO-getInternalUrl: {}", getFileBO(fileNodeBO.getFile()).getInternalUrl());
-                dataInfo.setSensorMetaUrl(fileNodeBO.getFile().getUrl());
+                log.info("META_DATA data gen!");
+                log.info("getFileBO(fileNodeBO.getFile()): {}", getFileBO(fileNodeBO.getFile()));
+                log.info("getFileBO-getInternalUrl: {}", getFileBO(fileNodeBO.getFile()).getInternalUrl());
+                // dataInfo.setSensorMetaUrl(fileNodeBO.getFile().getUrl());
+                dataInfo.setSensorMetaUrl(getFileBO(fileNodeBO.getFile()).getInternalUrl());
             }
         }
         if (DIRECTORY.equals(fileNodeBO.getType()) && CollUtil.isNotEmpty(fileNodeBO.getFiles())) {

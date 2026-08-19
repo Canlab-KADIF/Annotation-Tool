@@ -261,7 +261,8 @@ public class ExportUseCase {
             // log.info("sceneName, zipPath: {}, {} ", sceneName, zipPath);
             if (ObjectUtil.isNotNull(dataExportBO.getResult())) {
                 for (DataResultExportBO resultBO : dataExportBO.getResult()) {
-                    var sourceName = resultBO.getSourceName(); // e.g. "ROS", "MODEL", "GROUND_TRUTH"
+                    // var sourceName = resultBO.getSourceName(); // e.g. "ROS", "MODEL", "GROUND_TRUTH"
+                    var sourceName = "gt";
                     var resultPath = String.format("%s/%s/%s/%s.json",
                             zipPath,
                             Constants.RESULT,

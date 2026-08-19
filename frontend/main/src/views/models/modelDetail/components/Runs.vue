@@ -324,6 +324,23 @@
       datasetType = [datasetTypeEnum.LIDAR_BASIC, datasetTypeEnum.LIDAR_FUSION];
     }
     const res = await getAllDataset({ datasetTypes: datasetType.toString() });
+    
+    // Sort datasets chronologically by name prefix (YYYYMMDD)
+    res.sort((a, b) => {
+      const nameA = a.name || '';
+      const nameB = b.name || '';
+      const prefixA = nameA.split('_')[0];
+      const prefixB = nameB.split('_')[0];
+      
+      const numA = parseInt(prefixA);
+      const numB = parseInt(prefixB);
+      
+      if (!isNaN(numA) && !isNaN(numB)) {
+        if (numA !== numB) return numA - numB;
+      }
+      return nameA.localeCompare(nameB);
+    });
+    
     selectOptions.value = res;
     selectId.value = selectOptions.value?.[0]?.id;
   };

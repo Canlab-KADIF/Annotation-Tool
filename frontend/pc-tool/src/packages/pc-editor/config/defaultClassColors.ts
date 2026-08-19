@@ -15,6 +15,7 @@ export const defaultClassColors: Record<string, string> = {
     // 'Pole': '#808080', // Gray
     // 'Building': '#a52a2a', // Brown
     // 'Vegetation': '#008000', // Dark Green
+    'Rubber_Cone' : '#fcb17a', // Light Orange 
     'Road': '#808000', // Olive
     'Sidewalk': '#c0c0c0', // Silver
     // 'Sky': '#87ceeb', // Sky Blue
