@@ -27,7 +27,7 @@ ROS perception 데이터 import, 원본+어노테이션 통합 export 기능 등
 | **2. Annotation tool 기반 레이블링 데이터 정제** | 자동 생성된 레이블을 annotation tool에서 검수·수정 | **본 레포 (annotation-tool)** |
 | **3. 정제된 레이블링 데이터 기반 AI 인지 모델 학습** | 정제 데이터로 3D 인지 모델 학습 | [annotation-model](../annotation-model)의 train.py (OpenPCDet) |
 
-1단계 레이블링 자동화(그림의 ②)는 아래 파이프라인으로 수행됨 (상세는 [annotation-model](../annotation-model) README 참조)
+1단계 **4D scene 기반 레이블링 자동화**는 아래 파이프라인으로 수행됨 (상세는 [annotation-model](../annotation-model) README 참조)
 
 ```mermaid
 flowchart LR
@@ -49,16 +49,16 @@ flowchart LR
 
 본 레포지토리는 자율주행 SW 성능 개선 체계(ADS 데이터 로깅 → 원인 분석 → 데이터 클라우드 →
 **AI Auto-labeling** → AD SW 학습 / 시나리오 재구성) 중 KETI가 담당하는
-**Perception AI Auto-labeling System (⑥ AI Auto-labeling SW)** 에서
+**Perception AI Auto-labeling System** 에서
 자동 생성된 레이블의 **검수·정제와 데이터셋 관리**를 담당함
 
 | 서브시스템 | 역할 |
 |---|---|
-| ADS / Data Logging System | 자율주행 중 트리거(Take Over, MRM/MRC, Sensor/Actuation Failure) 발생 시 주행 클립 패키징 — `.bag` + triggering tag (①) |
-| Cause Analysis System | 비정상주행 원인(인지/판단/계획/제어 오류) 분석 (②), 표준 기반 비정상주행 정의·원인 분류 (③) |
-| Data Cloud / Search System | 주행 데이터 관리·검색, 유사 주행 데이터 탐색 (④) |
-| **Perception AI Auto-labeling System (본 레포 포함)** | 멀티뷰 합성 → 4D scene 재구성 → 4D scene 기반 자동 라벨링 → 학습 데이터셋 생성 (⑥) |
-| Scenario Reconstruction System | 도로/환경/도로 사용자 재구성 및 주행 시나리오 생성, 시뮬레이션 기반 검증 (⑤) |
+| ADS / Data Logging System | 자율주행 중 트리거(Take Over, MRM/MRC, Sensor/Actuation Failure) 발생 시 주행 클립 패키징 — `.bag` + triggering tag |
+| Cause Analysis System | 비정상주행 원인(인지/판단/계획/제어 오류) 분석, 표준 기반 비정상주행 정의·원인 분류 |
+| Data Cloud / Search System | 주행 데이터 관리·검색, 유사 주행 데이터 탐색 |
+| **Perception AI Auto-labeling System** | 멀티뷰 합성 → 4D scene 재구성 → 4D scene 기반 자동 라벨링 → 학습 데이터셋 생성 |
+| Scenario Reconstruction System | 도로/환경/도로 사용자 재구성 및 주행 시나리오 생성, 시뮬레이션 기반 검증 |
 | AD SW / Evaluation System | 개선된 인지 모델 학습·패키징·OTA 업데이트, KPI 기반 성능 평가 |
 
 ---
