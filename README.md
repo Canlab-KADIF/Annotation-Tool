@@ -359,7 +359,35 @@ annotation-tool/
 
 ---
 
-## 12. License
+## 12. 인용
 
-[Apache 2.0 License](LICENSE) — [Xtreme1](https://github.com/xtreme1-io/xtreme1)
-(LF AI & Data Foundation) 원본 라이선스를 따름
+본 소프트웨어를 연구에 활용한 경우 아래와 같이 인용
+
+```bibtex
+@software{keti_annotation_tool,
+  title  = {annotation-tool: Annotation platform for reviewing auto-labeled LiDAR driving data},
+  author = {{Korea Electronics Technology Institute}},
+  year   = {2026},
+  url    = {https://github.com/Canlab-KADIF/Annotation-tool},
+  note   = {Developed under IITP grant RS-2023-00232046}
+}
+```
+
+---
+
+## 13. 라이선스
+
+[Apache License 2.0](LICENSE) — 제3자 고지는 [NOTICE](NOTICE) 참고
+본 소프트웨어는 [Xtreme1](https://github.com/xtreme1-io/xtreme1) (Apache License 2.0) 기반 파생 저작물임
+
+---
+
+## 14. 사사
+
+본 연구는 과학기술정보통신부 및 정보통신기획평가원의 자율주행기술개발혁신사업의 지원을 받아
+수행된 연구임 (RS-2023-00232046, 비정상 주행 데이터 전송을 통한 클라우드 기반 원인 분석 기술 개발)
+
+This work was partly supported by Institute of Information & communications Technology
+Planning & Evaluation (IITP) grant funded by the Korea government(MSIT)
+(No.2023-00232046, Development of cloud-based cause analysis technology by transmission
+of abnormal driving data)
