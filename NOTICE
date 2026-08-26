@@ -1,0 +1,80 @@
+annotation-tool
+Copyright 2026 Korea Electronics Technology Institute (KETI)
+
+This product includes software developed at
+Korea Electronics Technology Institute (https://www.keti.re.kr).
+
+--------------------------------------------------------------------------------
+Funding acknowledgement
+--------------------------------------------------------------------------------
+
+This work was partly supported by Institute of Information & communications
+Technology Planning & Evaluation (IITP) grant funded by the Korea
+government(MSIT) (No.2023-00232046, Development of cloud-based cause analysis
+technology by transmission of abnormal driving data)
+
+본 연구는 과학기술정보통신부 및 정보통신기획평가원의 자율주행기술개발혁신사업의
+지원을 받아 수행된 연구임 (RS-2023-00232046, 비정상 주행 데이터 전송을 통한
+클라우드 기반 원인 분석 기술 개발).
+
+--------------------------------------------------------------------------------
+Third-party notices
+--------------------------------------------------------------------------------
+
+This product is a derivative work of Xtreme1. The upstream source code is
+included in this repository and has been modified by KETI (multi-frame batch
+auto-labeling, ROS perception import, export/deletion changes and others;
+see README section 10 for a summary of the modifications).
+
+* Xtreme1 (https://github.com/xtreme1-io/xtreme1)
+  Copyright (c) BasicAI and Xtreme1 contributors
+  Licensed under the Apache License 2.0.
+
+The notices below cover the principal libraries this software depends on at
+build or run time. Complete dependency lists are declared in backend/pom.xml,
+frontend/main/package.json and frontend/pc-tool/package.json.
+
+* Spring Boot / Spring Framework
+  Copyright (c) Broadcom Inc. and Spring contributors
+  Licensed under the Apache License 2.0.
+
+* MyBatis-Plus
+  Copyright (c) baomidou and contributors
+  Licensed under the Apache License 2.0.
+
+* MinIO Java SDK
+  Copyright (c) MinIO, Inc.
+  Licensed under the Apache License 2.0.
+
+* Hutool
+  Copyright (c) looly and Hutool contributors
+  Licensed under the Mulan Permissive Software License, Version 2.
+
+* Vue.js
+  Copyright (c) Evan You and Vue contributors
+  Licensed under the MIT License.
+
+* vue-vben-admin (scaffold of the frontend/main application)
+  Copyright (c) Vben and contributors
+  Licensed under the MIT License.
+
+* Ant Design Vue
+  Copyright (c) ant-design-vue contributors
+  Licensed under the MIT License.
+
+* three.js
+  Copyright (c) three.js authors
+  Licensed under the MIT License.
+
+--------------------------------------------------------------------------------
+Separately distributed components
+--------------------------------------------------------------------------------
+
+* Automatic labeling is performed by a separate service (annotation-model,
+  based on MS3D / OpenPCDet, Apache License 2.0) that this software calls over
+  HTTP. Its source code is not included in this repository.
+
+* The deployment described in docker-compose.yml runs third-party services as
+  separate containers (nginx, MySQL, Redis, MinIO, phpMyAdmin). Those
+  components are obtained from their own distributions and remain subject to
+  their respective licenses; none of their source code is included here.

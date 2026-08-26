@@ -361,5 +361,5 @@ annotation-tool/
 
 ## 12. License
 
-[Apache 2.0 License](LICENSE.txt) — [Xtreme1](https://github.com/xtreme1-io/xtreme1)
+[Apache 2.0 License](LICENSE) — [Xtreme1](https://github.com/xtreme1-io/xtreme1)
 (LF AI & Data Foundation) 원본 라이선스를 따름
