@@ -4,7 +4,7 @@ Multi-frame 누적 LiDAR 데이터의 자동 생성 레이블(pseudo-label)을 �
 데이터셋 관리부터 학습 데이터 export까지 담당하는 **웹 기반 어노테이션 플랫폼**임
 
 [Xtreme1](https://github.com/xtreme1-io/xtreme1) v0.9.1을 기반으로,
-[annotation-model](../annotation-model) 연동 배치 자동 라벨링(멀티프레임 tracking 지원),
+[annotation-model](https://github.com/Canlab-KADIF/annotation-model) 연동 배치 자동 라벨링(멀티프레임 tracking 지원),
 ROS perception 데이터 import, 원본+어노테이션 통합 export 기능 등을 추가함
 
 > 업스트림 Xtreme1의 일반 기능(이미지 어노테이션, 온톨로지, 데이터 큐레이션 등)은
@@ -23,11 +23,11 @@ ROS perception 데이터 import, 원본+어노테이션 통합 export 기능 등
 
 | 단계 | 내용 | 담당 |
 |---|---|---|
-| **1. 4D scene 기반 레이블링 자동화** | 다양한 비정상 상황 데이터를 입력으로 pseudo-label 자동 생성 | [annotation-model](../annotation-model) (MS3D 기반) |
+| **1. 4D scene 기반 레이블링 자동화** | 다양한 비정상 상황 데이터를 입력으로 pseudo-label 자동 생성 | [annotation-model](https://github.com/Canlab-KADIF/annotation-model) (MS3D 기반) |
 | **2. Annotation tool 기반 레이블링 데이터 정제** | 자동 생성된 레이블을 annotation tool에서 검수·수정 | **본 레포 (annotation-tool)** |
-| **3. 정제된 레이블링 데이터 기반 AI 인지 모델 학습** | 정제 데이터로 3D 인지 모델 학습 | [annotation-model](../annotation-model)의 train.py (OpenPCDet) |
+| **3. 정제된 레이블링 데이터 기반 AI 인지 모델 학습** | 정제 데이터로 3D 인지 모델 학습 | [annotation-model](https://github.com/Canlab-KADIF/annotation-model)의 train.py (OpenPCDet) |
 
-1단계 **4D scene 기반 레이블링 자동화**는 아래 파이프라인으로 수행됨 (상세는 [annotation-model](../annotation-model) README 참조)
+1단계 **4D scene 기반 레이블링 자동화**는 아래 파이프라인으로 수행됨 (상세는 [annotation-model](https://github.com/Canlab-KADIF/annotation-model) README 참조)
 
 ```mermaid
 flowchart LR
@@ -79,7 +79,7 @@ flowchart LR
 | minio | 8193&nbsp;/&nbsp;8194 | 9000&nbsp;/&nbsp;9001 | 오브젝트 스토리지 (8194: 관리 콘솔) |
 | phpmyadmin | 8195 | 80 | DB 관리 UI *(KETI 추가)* |
 | pcd-tools | 8295 | 5000 | 포인트클라우드 변환/렌더링/결과 평가 |
-| point-cloud-object-detection | 8293 | 5000 | **자동 라벨링 모델 서버** ([annotation-model](../annotation-model), GPU 필요, `model` profile) |
+| point-cloud-object-detection | 8293 | 5000 | **자동 라벨링 모델 서버** ([annotation-model](https://github.com/Canlab-KADIF/annotation-model), GPU 필요, `model` profile) |
 
 모든 서비스는 `TZ: Asia/Seoul` 로 동작함
 
@@ -108,7 +108,7 @@ cd frontend && ./build_clean.sh && cd ..
 `docker-compose.yml` 의 frontend 서비스가 참조하는 이미지 이름과 빌드 태그가 다를 경우
 `docker tag` 로 맞추거나 compose 파일의 `image:` 수정 필요
 
-자동 라벨링 모델 서버 이미지는 [annotation-model](../annotation-model)에서 별도로 준비함
+자동 라벨링 모델 서버 이미지는 [annotation-model](https://github.com/Canlab-KADIF/annotation-model)에서 별도로 준비함
 (`docker-compose.yml` 의 `point-cloud-object-detection` 서비스에서 이미지명과 entrypoint를 환경에 맞게 지정)
 
 ### 4.3 실행
@@ -157,7 +157,7 @@ flowchart LR
 2. backend가 `model_run_record` 생성(STARTED) 후, 데이터셋의 **전체 프레임**을
    프레임 번호순으로 정렬하여 한 번에 배치 구성, Redis Stream(`ai:basic:xtreme1:model:dataset:modelRun`)에 JSON 배열로 발행
 3. 배치 컨슈머가 전체 프레임을 모델 서버에 일괄 HTTP 요청(RUNNING) —
-   요청/응답 포맷은 [annotation-model README의 API 명세](../annotation-model#5-annotation-tool-xtreme1-연동-구조) 참조
+   요청/응답 포맷은 [annotation-model README의 API 명세](https://github.com/Canlab-KADIF/annotation-model#5-annotation-tool-xtreme1-연동-구조) 참조
 4. annotation-model이 멀티프레임 탐지 → tracking → 복원/재구성 수행 후 track ID 포함 3D Box 결과 반환
 5. `ModelResultConverter`가 결과를 Xtreme1 어노테이션 포맷으로 변환(클래스명 정규화, confidence 필터)하여
    `model_dataset_result` 저장 (SAVING → 진행률 갱신 → SUCCESS)
@@ -331,12 +331,12 @@ annotation-tool/
 
 | 영역 | 변경 내용 |
 |---|---|
-| **자동&nbsp;라벨링** | 데이터셋 전체 프레임 배치 모델 런(멀티프레임 tracking 지원), [annotation-model](../annotation-model) 연동, track ID 포함 확장 응답 포맷, 결과 변환기(`ModelResultConverter`) 신규, `SAVING` 상태 추가, UI 5초 상태 폴링 |
+| **자동&nbsp;라벨링** | 데이터셋 전체 프레임 배치 모델 런(멀티프레임 tracking 지원), [annotation-model](https://github.com/Canlab-KADIF/annotation-model) 연동, track ID 포함 확장 응답 포맷, 결과 변환기(`ModelResultConverter`) 신규, `SAVING` 상태 추가, UI 5초 상태 폴링 |
 | **데이터&nbsp;import** | ROS perception 결과 import (`sourceType=ROS`), `meta_data/` 디렉토리 지원, 업로드 기록에 `dataset_id` 연결 |
 | **Export** | tar 아카이빙(기존 zip), 결과 JSON 출처별(`GROUND_TRUTH/MODEL/ROS`) 분리 저장, 원본 ZIP presigned URL 다운로드 API 신규 |
 | **삭제** | soft delete → **hard delete** (DB + MinIO 완전 삭제, 관련 레코드 일괄 정리) |
 | **DB&nbsp;스키마** | `data_annotation_object.source_type`에 `ROS`, `model_run_record.status`에 `SAVING`, `export_record`/`upload_record`에 `dataset_id` 컬럼 추가 |
-| **인프라** | backend/frontend 로컬 빌드 이미지 사용, Dockerfile 최적화(레이어 캐싱), phpMyAdmin 추가, 전체 서비스 `TZ: Asia/Seoul`, 모델 서버를 [annotation-model](../annotation-model) 커스텀 이미지로 교체 |
+| **인프라** | backend/frontend 로컬 빌드 이미지 사용, Dockerfile 최적화(레이어 캐싱), phpMyAdmin 추가, 전체 서비스 `TZ: Asia/Seoul`, 모델 서버를 [annotation-model](https://github.com/Canlab-KADIF/annotation-model) 커스텀 이미지로 교체 |
 | **제거** | image-tool / text-tool 프론트엔드 제거 (LiDAR 어노테이션에 집중) |
 
 세부 변경 이력은 `git log` 참고
