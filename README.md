@@ -368,7 +368,7 @@ annotation-tool/
   title  = {annotation-tool: Annotation platform for reviewing auto-labeled LiDAR driving data},
   author = {{Korea Electronics Technology Institute}},
   year   = {2026},
-  url    = {https://github.com/Canlab-KADIF/Annotation-tool},
+  url    = {https://github.com/Canlab-KADIF/annotation-tool},
   note   = {Developed under IITP grant RS-2023-00232046}
 }
 ```
