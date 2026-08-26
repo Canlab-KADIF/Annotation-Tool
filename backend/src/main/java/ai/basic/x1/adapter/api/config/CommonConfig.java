@@ -207,5 +207,10 @@ public class CommonConfig implements WebMvcConfigurer {
         return new ImageUploadUseCase();
     }
 
+    @Bean
+    public DatasetDownloadUseCase datasetDownloadUseCase() {
+        return new DatasetDownloadUseCase();
+    }
+
 
 }

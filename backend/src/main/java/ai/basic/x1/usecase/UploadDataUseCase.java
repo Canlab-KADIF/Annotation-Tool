@@ -326,7 +326,7 @@ public class UploadDataUseCase {
         var dataset = datasetDAO.getById(datasetId);
         // Avoid duplicate 'raw' if dataset name already ends with '_raw'
         var datasetName = dataset.getName();
-        var rootPath = datasetName.endsWith("_raw") ? datasetName : String.format("%s/raw", datasetName);
+        var rootPath = String.format("%s/raw", datasetName);
         var newSavePath = tempPath + fileBO.getPath().replace(rootPath, "");
         FileUtil.copy(dataInfoUploadBO.getSavePath(), newSavePath, true);
         createUploadThumbnail(userId, fileBOS, rootPath);
@@ -345,7 +345,7 @@ public class UploadDataUseCase {
         var dataset = datasetDAO.getById(datasetId);
         // Avoid duplicate 'raw' if dataset name already ends with '_raw'
         var datasetName = dataset.getName();
-        var rootPath = datasetName.endsWith("_raw") ? datasetName : String.format("%s/raw", datasetName);
+        var rootPath = String.format("%s/raw", datasetName);
         var errorBuilder = new StringBuilder();
         var dataInfoBOBuilder = DataInfoBO.builder().datasetId(datasetId)
                 .parentId(Constants.DEFAULT_PARENT_ID)
@@ -486,7 +486,7 @@ public class UploadDataUseCase {
         var dataset = datasetDAO.getById(datasetId);
         // Avoid duplicate 'raw' if dataset name already ends with '_raw'
         var datasetName = dataset.getName();
-        var rootPath = datasetName.endsWith("_raw") ? datasetName : String.format("%s/raw", datasetName);
+        var rootPath = String.format("%s/raw", datasetName);
         log.info("Get point_cloud datasetId:{},size:{}", datasetId, sceneFileList.size());
         if (CollectionUtil.isEmpty(sceneFileList)) {
             log.error("The format of the compression package is incorrect. It must contain point_cloud_ or image,userId:{},datasetId:{},fileUrl:{}",
